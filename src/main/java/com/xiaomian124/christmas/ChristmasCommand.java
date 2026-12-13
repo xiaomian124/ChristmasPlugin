@@ -70,7 +70,7 @@ public class ChristmasCommand implements CommandExecutor, TabCompleter {
             player.playSound(player.getLocation(), Sound.BLOCK_DISPENSER_DISPENSE, 1f, 1f);
             if (args.length > 1 && args[1].equalsIgnoreCase("accept")) {
                 // 资源包链接
-                String url = "";
+                String url = "https://github.com/xiaomian124/ChristmasPlugin/releases/download/1.0/Christmas.v1.1.zip";
 
                 java.util.UUID packUUID = java.util.UUID.nameUUIDFromBytes("ChristmasPack".getBytes());
                 String hash = "";
