@@ -84,7 +84,7 @@ public class ItemFactory {
     // ==================== 圣诞物品 =====================
 
     public static ItemStack createChristmasCookie()  { return buildFood(Material.COOKIE,      "姜饼人",   NamedTextColor.YELLOW, "christmas_cookie"); }
-    public static ItemStack createChristmasTurkey()  { return buildFood(Material.CHICKEN,     "烤火鸡",   NamedTextColor.YELLOW, "christmas_turkey"); }
+    public static ItemStack createChristmasTurkey()  { return buildFood(Material.COOKED_CHICKEN,"烤火鸡",   NamedTextColor.YELLOW, "christmas_turkey"); }
     public static ItemStack createChristmasHam()     { return buildFood(Material.RABBIT_FOOT, "烟熏火腿", NamedTextColor.GOLD,   "christmas_ham"); }
     public static ItemStack createChristmasSalmon()  { return buildFood(Material.TROPICAL_FISH,"三文鱼",   NamedTextColor.YELLOW, "christmas_salmon"); }
     public static ItemStack createChristmasPudding() { return buildFood(Material.RABBIT_STEW, "圣诞布丁", NamedTextColor.GOLD,   "christmas_pudding"); }
