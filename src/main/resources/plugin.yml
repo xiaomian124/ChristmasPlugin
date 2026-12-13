@@ -1,0 +1,11 @@
+name: Christmas
+version: '${project.version}'
+main: com.xiaomian124.christmas.ChristmasPlugin
+api-version: '26.2'
+description: 圣诞节插件，带来圣诞节主题风格
+author: xiaomian124
+
+commands:
+  christmas:
+    description: Christmas 插件主命令
+    usage: /christmas

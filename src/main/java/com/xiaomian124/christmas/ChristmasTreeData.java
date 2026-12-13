@@ -1,0 +1,111 @@
+package com.xiaomian124.christmas;
+
+// 由 MCH000131 Christmas Tree II 数据包反解而来：86 个隐形盔甲架。
+// 坐标原点 = 树根盔甲架 mch000131_1 的位置；游戏里它比命令执行点高 0.10 格。
+// yaw 取自 summon NBT 的 Rotation（设计朝向）；adjust.mcfunction 的 ~ 增量与它数值相同。
+public final class ChristmasTreeData {
+
+    /** b5fb423a0f89777a5a53ca2dd2a96fc302313807043fd29b0e0845a37705c898 (57 个实体使用) */
+    public static final String TEXTURE_LEAF =
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjVmYjQyM2EwZjg5Nzc3YTVhNTNjYTJkZDJhOTZmYzMwMjMxMzgwNzA0M2ZkMjliMGUwODQ1YTM3NzA1Yzg5OCJ9fX0=";
+
+    /** 2a95dd2eda03ca491796f538d625579a828b71843fb60869b12c91ece1516 (2 个实体使用) */
+    public static final String TEXTURE_TRUNK =
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmE5NWRkMmVkYTAzY2E0OTE3OTZmNTM4ZDYyNTU3OWE4MjhiNzE4NDNmYjYwODY5YjEyYzkxZWNlMTUxNiJ9fX0=";
+
+    public record Stand(
+            int id, double x, double y, double z,
+            boolean small, float yaw, float pitch,
+            float headX, float headY, float headZ,
+            float rightArmX, float rightArmY, float rightArmZ,
+            String slot, String item, String textureKey) {}
+
+    public static final Stand[] STANDS = {
+        new Stand(1, 0.0, 0.0, 0.0, false, 0.0f, 0.0f, 0.0f, 15.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_TRUNK),
+        new Stand(2, -0.5625, 0.75, 1.0, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(3, -1.0, 0.8125, 0.0, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(4, -1.0, 0.75, 0.5625, false, 90.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(5, -1.0, 0.75, -0.5625, false, 90.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(6, -0.5625, 0.75, -1.0, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(7, -0.8125, 1.3125, -0.3125, false, 90.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(8, -0.8125, 1.3125, 0.3125, false, 90.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(9, -0.625, 1.9375, 0.0, false, 90.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(10, -0.5625, 1.0625, 0.5625, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(11, -0.625, 1.625, -0.3125, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(12, -0.5625, 1.0625, -0.5625, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(13, -0.625, 1.625, 0.3125, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(14, -0.5625, 3.125, 0.0, true, 90.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(15, -0.75, 2.1875, -0.875, true, 180.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -10.0f, "mainhand", "minecraft:lantern", null),
+        new Stand(16, -1.0, 2.5625, -0.375, true, 180.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, -20.0f, 5.0f, "mainhand", "minecraft:soul_lantern", null),
+        new Stand(17, -0.6875, 2.8125, 0.0625, true, 90.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 10.0f, "mainhand", "minecraft:lantern", null),
+        new Stand(18, -1.0625, 1.8125, 0.0, true, 90.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 10.0f, "mainhand", "minecraft:apple", null),
+        new Stand(19, -0.6875, 2.0625, 0.9375, true, 90.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, -55.0f, -15.0f, "mainhand", "minecraft:apple", null),
+        new Stand(20, 0.0, 0.5625, 0.0, false, 0.0f, 0.0f, 0.0f, 15.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_TRUNK),
+        new Stand(21, 0.0, 0.8125, 1.0, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(22, 0.5625, 0.75, 1.0, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(23, 0.0, 0.8125, -1.0, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(24, 0.5625, 0.75, -1.0, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(25, 1.0, 0.8125, 0.0, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(26, 1.0, 0.75, 0.5625, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(27, 1.0, 0.75, -0.5625, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(28, -0.3125, 1.3125, 0.8125, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(29, 0.3125, 1.3125, 0.8125, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(30, 0.8125, 1.3125, 0.3125, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(31, 0.8125, 1.3125, -0.3125, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(32, 0.3125, 1.3125, -0.8125, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(33, -0.3125, 1.3125, -0.8125, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(34, 0.0, 1.9375, 0.625, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(35, 0.625, 1.9375, 0.0, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(36, 0.0, 1.9375, -0.625, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(37, -0.3125, 1.6875, 0.3125, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(38, 0.5625, 1.0625, 0.5625, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(39, 0.5625, 1.0625, -0.5625, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(40, 0.3125, 1.6875, 0.3125, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(41, 0.329492, 1.6875, -0.336011, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(42, -0.3125, 1.6875, -0.3125, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(43, 0.3125, 1.9375, 0.3125, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(44, 0.3125, 1.625, 0.625, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(45, 0.625, 1.625, 0.3125, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(46, -0.3125, 1.625, -0.625, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(47, -0.3125, 1.9375, -0.3125, false, 180.0f, 0.0f, 0.24968415f, 0.13165951f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(48, 0.625, 1.625, -0.3125, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(49, 0.3125, 1.625, -0.625, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(50, 0.3125, 1.9375, -0.3125, false, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(51, -0.3125, 1.625, 0.625, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(52, -0.3125, 1.9375, 0.3125, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(53, 0.1875, 2.5, -0.1875, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(54, -0.1875, 2.5, -0.1875, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(55, -0.1875, 2.5, 0.1875, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(56, 0.1875, 2.5, 0.1875, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(57, 0.0, 3.125, 0.5625, true, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(58, 0.5625, 3.125, 0.0, true, 270.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(59, 0.0, 3.125, -0.5625, true, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(60, -0.0625, 3.0, -0.0625, false, 180.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(61, -0.0625, 3.0, 0.0625, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(62, 0.0625, 3.0, 0.0625, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(63, 0.0625, 3.0, -0.0625, false, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(64, 0.0, 4.3125, 0.0, true, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:player_head", TEXTURE_LEAF),
+        new Stand(65, -0.1875, 2.1875, 0.9375, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -110.0f, 0.0f, 10.0f, "mainhand", "minecraft:bell", null),
+        new Stand(66, 0.0, 2.125, 0.9375, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -110.0f, 0.0f, -5.0f, "mainhand", "minecraft:bell", null),
+        new Stand(67, 0.0, 2.5, 0.8125, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -65.0f, -5.0f, 175.0f, "mainhand", "minecraft:sweet_berries", null),
+        new Stand(68, -0.125, 2.5, 0.8125, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -65.0f, -20.0f, 205.0f, "mainhand", "minecraft:sweet_berries", null),
+        new Stand(69, -0.5, 1.625, 1.0625, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 0.0f, "mainhand", "minecraft:lantern", null),
+        new Stand(70, 0.0, 1.8125, 1.0625, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -10.0f, "mainhand", "minecraft:soul_lantern", null),
+        new Stand(71, 0.375, 2.0625, 0.875, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -10.0f, "mainhand", "minecraft:lantern", null),
+        new Stand(72, 0.6875, 2.375, 0.875, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, -25.0f, 0.0f, "mainhand", "minecraft:soul_lantern", null),
+        new Stand(73, 0.8125, 2.5625, 0.25, true, 270.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 60.0f, 0.0f, "mainhand", "minecraft:lantern", null),
+        new Stand(74, 0.6875, 2.9375, -0.0625, true, 270.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -15.0f, "mainhand", "minecraft:soul_lantern", null),
+        new Stand(75, 0.3125, 3.375, -0.5625, true, 270.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, -45.0f, -15.0f, "mainhand", "minecraft:lantern", null),
+        new Stand(76, -0.375, 3.875, -0.125, true, 180.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -15.0f, "mainhand", "minecraft:soul_lantern", null),
+        new Stand(77, -0.125, 4.0625, 0.3125, true, 90.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -15.0f, "mainhand", "minecraft:lantern", null),
+        new Stand(78, 0.3125, 4.375, 0.0, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -15.0f, "mainhand", "minecraft:soul_lantern", null),
+        new Stand(79, 1.6875, 1.25, 0.5625, true, 270.0f, 0.0f, -20.0f, 0.001f, 15.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:apple", null),
+        new Stand(80, -0.125, 2.9375, 0.6875, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 10.0f, "mainhand", "minecraft:apple", null),
+        new Stand(81, 1.0, 1.6875, 1.0625, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -10.0f, "mainhand", "minecraft:apple", null),
+        new Stand(82, 0.0, 4.375, 0.1875, true, 0.0f, 0.0f, 0.0f, 0.001f, 0.0f, 0.0f, 0.0f, 0.0f, "head", "minecraft:totem_of_undying", null),
+        new Stand(83, 0.4375, 1.625, -1.0625, true, 180.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 10.0f, "mainhand", "minecraft:lantern", null),
+        new Stand(84, -0.1875, 1.875, -1.0625, true, 180.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -5.0f, "mainhand", "minecraft:soul_lantern", null),
+        new Stand(85, -0.25, 3.1875, 0.5625, true, 90.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, -15.0f, -5.0f, "mainhand", "minecraft:soul_lantern", null),
+        new Stand(86, 0.3125, 3.5, 0.25, true, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -10.0f, "mainhand", "minecraft:lantern", null),
+    };
+}
